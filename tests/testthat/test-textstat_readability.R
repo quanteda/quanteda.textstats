@@ -67,7 +67,7 @@ to live, and he must be kept from having any sickness that can be prevented."
     unfamiliar_words <- tokens_remove(tokens(dc1, remove_punct = TRUE),
                                        pattern = char_tolower(data_char_wordlists$dalechall),
                                        case_insensitive = TRUE) %>%
-        as.character()
+        unlist(use.names = FALSE)
     expect_identical(
         unique(unfamiliar_words),
         c("necessary", "foundation", "affect", "pregnancy", "special", "prevented")
@@ -89,7 +89,7 @@ Before the child enters school an extra shot of toxoid is often given."
     unfamiliar_words <- tokens_remove(tokens(dc2, remove_punct = TRUE),
                                        pattern = char_tolower(data_char_wordlists$dalechall),
                                        case_insensitive = TRUE) %>%
-        as.character()
+        unlist(use.names = FALSE)
     expect_identical(
         unique(char_tolower(unfamiliar_words)),
         c("diphtheria", "diseases", "treatment", "prevention", "disease",
@@ -112,7 +112,7 @@ come to the bottle-fed baby in milk which has not been pasteurized or boiled."
     unfamiliar_words <- tokens_remove(tokens(dc3, remove_punct = TRUE),
                                        pattern = char_tolower(data_char_wordlists$dalechall),
                                        case_insensitive = TRUE) %>%
-        as.character()
+        unlist(use.names = FALSE)
     expect_identical(
         unique(char_tolower(unfamiliar_words)),
         c("germs", "tuberculosis", "spray", "moisture", "active", "germ-filled",

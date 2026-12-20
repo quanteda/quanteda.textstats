@@ -242,7 +242,7 @@ test_that("lambda & [ function",{
     a_seq <- seqs[1, ]
 
     #call Jouni's implementation
-    tt <- as.character(toks_capital)
+    tt <- unlist(toks_capital, use.names = FALSE)
     test2 <- MWEcounts(c("G", "F"), tt)
     test2_stat <- suppressWarnings(MWEstatistics(test2))
 
